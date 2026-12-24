@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pregap Redesigns — 8 Live Scroll-Driven 3D Shops</title>
+  <style>
+    :root {
+      --bg: #0d100e;
+      --surface: #141816;
+      --line: rgba(255,255,255,.12);
+      --text: #f6f7f6;
+      --muted: rgba(246,247,246,.58);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      padding: 20px 32px;
+      background: rgba(13,16,14,.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toggle-btn {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .toggle-btn:hover, .toggle-btn.active {
+      background: #fff;
+      color: #0d100e;
+    }
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .intro p {
+      margin: 0;
+      max-width: 720px;
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: -.03em;
+      color: rgba(255,255,255,.9);
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      header, main { padding: 18px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .25s ease;
+    }
+    .card:hover { border-color: rgba(255,255,255,.34); }
+    .media-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #080a09;
+      overflow: hidden;
+      text-decoration: none;
+    }
+    .media-wrap img,
+    .media-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-wrap video {
+      opacity: 0;
+      transition: opacity .28s ease;
+    }
+    .card.playing video,
+    .media-wrap:hover video { opacity: 1; }
+    .badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10,12,11,.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .mode-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      color: #0d100e;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+    .meta {
+      padding: 16px 18px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .meta h2 {
+      margin: 0 0 3px;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    .meta p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .launch {
+      flex-shrink: 0;
+      background: #fff;
+      color: #0a0b0b;
+      border: 1px solid #fff;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .launch:hover { background: #0a0b0b; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>pregap redesigns &mdash; 08 live interactive websites</h1>
+    <div class="header-meta">
+      <span>Three.js r170 &middot; scroll-scrubbed film &middot; pixel-dissolve type</span>
+      <button id="toggleAll" class="toggle-btn" type="button">Preview all zooms</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>Eight full <strong>pregap-cd-shop</strong> recreations using your Google Flow hero frames and 5-second scroll-zoom videos.</p>
+      <div class="hint">Hover to preview zoom &bull; Click any card to open the live 3D website</div>
+    </div>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <script>
+    const SITES = [
+      { id: '01-velor',    num: '01', name: 'VELOR',    sub: 'Carbon aero helmets — iridescent rainbow visor & Milan lab specs' },
+      { id: '02-kalt',     num: '02', name: 'KALT',     sub: 'Brutalist storm boots — volcanic basalt & Vibram Megagrip spec sheet' },
+      { id: '03-monolith', num: '03', name: 'MONOLITH', sub: 'Pocket analog synths — bead-blasted aluminum & patch preview list' },
+      { id: '04-halden',   num: '04', name: 'HALDEN',   sub: 'Independent horology — grade-5 titanium & Zurich caliber specs' },
+      { id: '05-silt',     num: '05', name: 'SILT',     sub: 'Botanical fragrance lab — heavy glass flacon & top/heart/base notes' },
+      { id: '06-obscura',  num: '06', name: 'OBSCURA',  sub: '35mm rangefinder cameras — multi-coated optics & shutter spec list' },
+      { id: '07-prisma',   num: '07', name: 'PRISMA',   sub: 'Beta-titanium eyewear — mirrored optics & Sabae frame geometry' },
+      { id: '08-kiri',     num: '08', name: 'KIRI',     sub: 'Hand-forged Damascus blades — Sakai steel grain & HRC specs' },
+    ];
+
+    const grid = document.getElementById('grid');
+    const cards = [];
+    let playingAll = false;
+
+    SITES.forEach(site => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <a class="media-wrap" href="sites/${site.id}/index.html">
+          <span class="badge">${site.num} &middot; ${site.name}</span>
+          <img src="outputs/frames/${site.id}.jpg" alt="${site.name} hero frame" loading="lazy" />
+          <video src="outputs/videos/${site.id}-zoom.mp4" muted loop playsinline preload="metadata"></video>
+          <span class="mode-pill">Open site &rarr;</span>
+        </a>
+        <div class="meta">
+          <div>
+            <h2>${site.name}</h2>
+            <p>${site.sub}</p>
+          </div>
+          <a class="launch" href="sites/${site.id}/index.html">Launch &nearr;</a>
+        </div>
+      `;
+      const wrap = card.querySelector('.media-wrap');
+      const vid = card.querySelector('video');
+      wrap.addEventListener('mouseenter', () => {
+        if (!playingAll) { vid.currentTime = 0; vid.play().catch(() => {}); }
+      });
+      wrap.addEventListener('mouseleave', () => {
+        if (!playingAll) { vid.pause(); }
+      });
+      grid.appendChild(card);
+      cards.push({ card, vid });
+    });
+
+    const toggleAll = document.getElementById('toggleAll');
+    toggleAll.addEventListener('click', () => {
+      playingAll = !playingAll;
+      toggleAll.classList.toggle('active', playingAll);
+      toggleAll.textContent = playingAll ? 'Show first frames' : 'Preview all zooms';
+      cards.forEach(({ card, vid }) => {
+        card.classList.toggle('playing', playingAll);
+        if (playingAll) vid.play().catch(() => {});
+        else { vid.pause(); vid.currentTime = 0; }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>kiri — hand-forged damascus blades</title>
+  <link rel="preload" as="image" href="../../outputs/frames/08-kiri.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="../_shared/pregap-engine.css" />
+</head>
+<body>
+  <div id="stage">
+    <img id="intro-still-bg" class="intro-still-bg" src="../../outputs/frames/08-kiri.jpg" alt="" aria-hidden="true" />
+    <img id="intro-still" class="intro-still" src="../../outputs/frames/08-kiri.jpg" alt="kiri damascus knife hero" />
+    <div id="intro-overlay" class="intro-overlay"></div>
+    <video id="film" class="film" muted playsinline preload="auto"></video>
+    <div class="shop-backdrop"></div>
+
+    <div id="intro-hotspots" class="intro-hotspots active">
+      <button id="hs-nav1" class="hs hs-nav1" aria-label="Enter Blades shop"></button>
+      <button id="hs-nav2" class="hs hs-nav2" aria-label="Care info"></button>
+      <button id="hs-bag" class="hs hs-bag" aria-label="Open bag"></button>
+      <button id="hs-play" class="hs hs-play" aria-label="Scroll to enter"></button>
+    </div>
+
+    <canvas id="gl"></canvas>
+    <div id="disc-hit" title="Drag or scroll wheel to spin"></div>
+    <canvas id="px"></canvas>
+
+    <div class="shop-ui">
+      <button id="nav-brand" class="cap nav-brand">kiri</button>
+      <button id="nav-1" class="cap nav-1">Blades</button>
+      <button id="nav-2" class="cap nav-2">Care</button>
+      <button id="nav-bag" class="cap nav-bag">Bag 0</button>
+
+      <div class="name-wrap"><div id="edition-title" class="name-title"></div></div>
+      <p id="spec-list" class="copy in list"></p>
+      <p id="artist-line" class="copy artist"></p>
+      <button id="buy-btn" class="btn"><span id="btn-label">Add to bag</span><span id="btn-price">€420</span></button>
+      <button id="case-hot" class="hot" aria-label="Next blade"></button>
+
+      <div class="panel">
+        <span id="p-index">Blade 1 of 2</span>
+        <button id="p-prev" class="ico" aria-label="Previous blade"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h2v12H3zM13 2v12L5.5 8z"/></svg></button>
+        <button id="p-pause" class="ico" aria-label="Pause spin"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+        <button id="p-next" class="ico" aria-label="Next blade"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 2h2v12h-2zM3 2v12l7.5-6z"/></svg></button>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+        <span id="p-track" class="p-track"></span>
+        <span id="p-time" class="p-time"></span>
+      </div>
+
+      <span class="drag-hint">Drag or scroll wheel to spin</span>
+      <a class="back-hub" href="../../index.html">&larr; All 8 concepts</a>
+    </div>
+  </div>
+
+  <div class="scroll-line"><i id="scroll-line-fill"></i></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { bootPregapSite } from '../_shared/pregap-engine.js';
+    bootPregapSite({
+      brand: 'kiri',
+      unitLabel: 'Blade',
+      accentHex: '#b4c9d6',
+      introUrl: '../../outputs/frames/08-kiri.jpg',
+      filmUrl: '../../outputs/videos/08-kiri-zoom.mp4',
+      fps: 24,
+      frames: 120,
+      infoNote: 'Hand-forged in Sakai, Osaka. Ships inside a fitted cedar saya sheath with camellia oil vial and whetstone care guide.',
+      editions: [
+        {
+          plainTitle: 'Gyuto 210',
+          titleHtml: '<span class="w"><span class="cap-script">G</span>yu<span class="px-glyph">t</span>o</span><span class="w"><span class="cap-script">2</span>10</span>',
+          subtitle: '67-Layer Damascus · Charred Oak',
+          price: '€420',
+          ringText: 'KIRI GYUTO 210 · SAKAI FORGED · 63 HRC · YAKISUGI OAK · CEDAR SAYA · ',
+          filter: 'contrast(1.08) saturate(.92)',
+          items: [
+            { label: 'Core Steel', metric: 'SG2' },
+            { label: 'Damascus Fold', metric: '67x' },
+            { label: 'Hardness', metric: '63HRC' },
+            { label: 'Edge Length', metric: '210mm' },
+            { label: 'Spine Taper', metric: '2.2mm' },
+            { label: 'Bevel Angle', metric: '12°' },
+            { label: 'Handle Wood', metric: 'Oak' },
+            { label: 'Knife Weight', metric: '176g' },
+            { label: 'Cedar Saya', metric: 'Pin' }
+          ]
+        },
+        {
+          plainTitle: 'Bunka 175',
+          titleHtml: '<span class="w"><span class="cap-script">B</span>un<span class="px-glyph">k</span>a</span><span class="w"><span class="cap-script">1</span>75</span>',
+          subtitle: 'Aogami Super · Kurouchi Finish',
+          price: '€385',
+          ringText: 'BUNKA 175 · AOGAMI SUPER · 64 HRC · HORN FERRULE · SAKAI WORKSHOP · ',
+          filter: 'contrast(1.18) saturate(.55) brightness(.84) hue-rotate(36deg)',
+          items: [
+            { label: 'Carbon Core', metric: 'AS' },
+            { label: 'Cladding', metric: 'Iron' },
+            { label: 'Hardness', metric: '64HRC' },
+            { label: 'Blade Length', metric: '175mm' },
+            { label: 'Heel Height', metric: '51mm' },
+            { label: 'K-Tip Point', metric: 'Laser' },
+            { label: 'Ferrule', metric: 'Horn' },
+            { label: 'Oil Finish', metric: 'Cam' },
+            { label: 'Box Wood', metric: 'Paul' }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

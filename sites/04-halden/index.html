@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>halden — titanium mechanical horology</title>
+  <link rel="preload" as="image" href="../../outputs/frames/04-halden.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="../_shared/pregap-engine.css" />
+</head>
+<body>
+  <div id="stage">
+    <img id="intro-still-bg" class="intro-still-bg" src="../../outputs/frames/04-halden.jpg" alt="" aria-hidden="true" />
+    <img id="intro-still" class="intro-still" src="../../outputs/frames/04-halden.jpg" alt="halden titanium watch hero" />
+    <div id="intro-overlay" class="intro-overlay"></div>
+    <video id="film" class="film" muted playsinline preload="auto"></video>
+    <div class="shop-backdrop"></div>
+
+    <div id="intro-hotspots" class="intro-hotspots active">
+      <button id="hs-nav1" class="hs hs-nav1" aria-label="Enter Watches shop"></button>
+      <button id="hs-nav2" class="hs hs-nav2" aria-label="Calibers info"></button>
+      <button id="hs-bag" class="hs hs-bag" aria-label="Open bag"></button>
+      <button id="hs-play" class="hs hs-play" aria-label="Scroll to enter"></button>
+    </div>
+
+    <canvas id="gl"></canvas>
+    <div id="disc-hit" title="Drag or scroll wheel to spin"></div>
+    <canvas id="px"></canvas>
+
+    <div class="shop-ui">
+      <button id="nav-brand" class="cap nav-brand">halden</button>
+      <button id="nav-1" class="cap nav-1">Watches</button>
+      <button id="nav-2" class="cap nav-2">Calibers</button>
+      <button id="nav-bag" class="cap nav-bag">Bag 0</button>
+
+      <div class="name-wrap"><div id="edition-title" class="name-title"></div></div>
+      <p id="spec-list" class="copy in list"></p>
+      <p id="artist-line" class="copy artist"></p>
+      <button id="buy-btn" class="btn"><span id="btn-label">Add to bag</span><span id="btn-price">€2,450</span></button>
+      <button id="case-hot" class="hot" aria-label="Next reference"></button>
+
+      <div class="panel">
+        <span id="p-index">Ref 1 of 2</span>
+        <button id="p-prev" class="ico" aria-label="Previous reference"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h2v12H3zM13 2v12L5.5 8z"/></svg></button>
+        <button id="p-pause" class="ico" aria-label="Pause spin"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+        <button id="p-next" class="ico" aria-label="Next reference"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 2h2v12h-2zM3 2v12l7.5-6z"/></svg></button>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+        <span id="p-track" class="p-track"></span>
+        <span id="p-time" class="p-time"></span>
+      </div>
+
+      <span class="drag-hint">Drag or scroll wheel to spin</span>
+      <a class="back-hub" href="../../index.html">&larr; All 8 concepts</a>
+    </div>
+  </div>
+
+  <div class="scroll-line"><i id="scroll-line-fill"></i></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { bootPregapSite } from '../_shared/pregap-engine.js';
+    bootPregapSite({
+      brand: 'halden',
+      unitLabel: 'Ref',
+      accentHex: '#a3c6ff',
+      introUrl: '../../outputs/frames/04-halden.jpg',
+      filmUrl: '../../outputs/videos/04-halden-zoom.mp4',
+      fps: 24,
+      frames: 120,
+      infoNote: 'Assembled by hand in Zurich. Five-year movement warranty, COSC timing certificate, and lacquered walnut travel box included.',
+      editions: [
+        {
+          plainTitle: 'Fjord 38',
+          titleHtml: '<span class="w"><span class="cap-script">F</span>jo<span class="px-glyph">r</span>d</span><span class="w"><span class="cap-script">3</span>8</span>',
+          subtitle: 'Grade-5 Titanium · Cal. H-01 Automatic',
+          price: '€2,450',
+          ringText: 'HALDEN FJORD 38 · GRADE-5 TITANIUM · 72H RESERVE · 100M · SAPPHIRE · ',
+          filter: 'contrast(1.08) saturate(.92)',
+          items: [
+            { label: 'Case Diameter', metric: '38mm' },
+            { label: 'Thinness', metric: '9.4mm' },
+            { label: 'Titanium Gr.5', metric: '54g' },
+            { label: 'Power Reserve', metric: '72h' },
+            { label: 'Domed Sapphire', metric: 'AR2x' },
+            { label: 'Frequency', metric: '4Hz' },
+            { label: 'Jewel Count', metric: '28' },
+            { label: 'Water Depth', metric: '100m' },
+            { label: 'Daily Rate', metric: '+2s' }
+          ]
+        },
+        {
+          plainTitle: 'Slate Open',
+          titleHtml: '<span class="w"><span class="cap-script">S</span>la<span class="px-glyph">t</span>e</span><span class="w"><span class="cap-script">O</span>pen</span>',
+          subtitle: 'Micro-Rotor Skeleton · Numbered 100',
+          price: '€3,180',
+          ringText: 'SLATE OPENWORK · TUNGSTEN MICRO-ROTOR · EXHIBITION CASEBACK · ZURICH · ',
+          filter: 'contrast(1.18) saturate(.6) brightness(.84) hue-rotate(30deg)',
+          items: [
+            { label: 'Open Bridges', metric: 'Hand' },
+            { label: 'Micro-Rotor', metric: 'Pt950' },
+            { label: 'Blued Screws', metric: 'Heat' },
+            { label: 'Breguet Coil', metric: 'Free' },
+            { label: 'Lumed Hands', metric: 'BGW9' },
+            { label: 'Screw Crown', metric: 'Twin' },
+            { label: 'Strap Clasp', metric: 'Ti' },
+            { label: 'Caseback', metric: 'Open' },
+            { label: 'Serial Run', metric: '100' }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

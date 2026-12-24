@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>monolith — pocket analog machines</title>
+  <link rel="preload" as="image" href="../../outputs/frames/03-monolith.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="../_shared/pregap-engine.css" />
+</head>
+<body>
+  <div id="stage">
+    <img id="intro-still-bg" class="intro-still-bg" src="../../outputs/frames/03-monolith.jpg" alt="" aria-hidden="true" />
+    <img id="intro-still" class="intro-still" src="../../outputs/frames/03-monolith.jpg" alt="monolith pocket synth hero" />
+    <div id="intro-overlay" class="intro-overlay"></div>
+    <video id="film" class="film" muted playsinline preload="auto"></video>
+    <div class="shop-backdrop"></div>
+
+    <div id="intro-hotspots" class="intro-hotspots active">
+      <button id="hs-nav1" class="hs hs-nav1" aria-label="Enter Synths shop"></button>
+      <button id="hs-nav2" class="hs hs-nav2" aria-label="Patches info"></button>
+      <button id="hs-bag" class="hs hs-bag" aria-label="Open bag"></button>
+      <button id="hs-play" class="hs hs-play" aria-label="Scroll to enter"></button>
+    </div>
+
+    <canvas id="gl"></canvas>
+    <div id="disc-hit" title="Drag or scroll wheel to spin"></div>
+    <canvas id="px"></canvas>
+
+    <div class="shop-ui">
+      <button id="nav-brand" class="cap nav-brand">monolith</button>
+      <button id="nav-1" class="cap nav-1">Synths</button>
+      <button id="nav-2" class="cap nav-2">Patches</button>
+      <button id="nav-bag" class="cap nav-bag">Bag 0</button>
+
+      <div class="name-wrap"><div id="edition-title" class="name-title"></div></div>
+      <p id="spec-list" class="copy in list"></p>
+      <p id="artist-line" class="copy artist"></p>
+      <button id="buy-btn" class="btn"><span id="btn-label">Add to bag</span><span id="btn-price">€590</span></button>
+      <button id="case-hot" class="hot" aria-label="Next unit"></button>
+
+      <div class="panel">
+        <span id="p-index">Unit 1 of 2</span>
+        <button id="p-prev" class="ico" aria-label="Previous unit"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h2v12H3zM13 2v12L5.5 8z"/></svg></button>
+        <button id="p-pause" class="ico" aria-label="Pause spin"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+        <button id="p-next" class="ico" aria-label="Next unit"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 2h2v12h-2zM3 2v12l7.5-6z"/></svg></button>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+        <span id="p-track" class="p-track"></span>
+        <span id="p-time" class="p-time"></span>
+      </div>
+
+      <span class="drag-hint">Drag or scroll wheel to spin</span>
+      <a class="back-hub" href="../../index.html">&larr; All 8 concepts</a>
+    </div>
+  </div>
+
+  <div class="scroll-line"><i id="scroll-line-fill"></i></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { bootPregapSite } from '../_shared/pregap-engine.js';
+    bootPregapSite({
+      brand: 'monolith',
+      unitLabel: 'Unit',
+      accentHex: '#ffcf86',
+      introUrl: '../../outputs/frames/03-monolith.jpg',
+      filmUrl: '../../outputs/videos/03-monolith-zoom.mp4',
+      fps: 24,
+      frames: 120,
+      infoNote: 'CNC-milled in Stockholm from recycled 6061 aluminum. Ships with braided patch cables, USB-C, and laser-cut foam flight case.',
+      editions: [
+        {
+          plainTitle: 'Field M1',
+          titleHtml: '<span class="w"><span class="cap-script">F</span>ie<span class="px-glyph">l</span>d</span><span class="w"><span class="cap-script">M</span>1</span>',
+          subtitle: 'Bead-Blasted Aluminum · Poly Analog',
+          price: '€590',
+          ringText: 'MONOLITH FIELD M1 · 4-VOICE ANALOG · 6061 ALUMINUM · 18H BATTERY · ',
+          filter: 'contrast(1.06) saturate(.94)',
+          items: [
+            { label: 'Pine Drift', metric: '2:14' },
+            { label: 'Amber Step', metric: '1:58' },
+            { label: 'Sub Moss', metric: '3:06' },
+            { label: 'Tape Flutter', metric: '2:42' },
+            { label: 'Glass Arps', metric: '1:49' },
+            { label: 'FM Hollow', metric: '2:25' },
+            { label: 'Cold Chimes', metric: '3:11' },
+            { label: 'Nordic Drone', metric: '4:02' },
+            { label: 'Patch Recall', metric: '128' }
+          ]
+        },
+        {
+          plainTitle: 'Drone Box',
+          titleHtml: '<span class="w"><span class="cap-script">D</span>ro<span class="px-glyph">n</span>e</span><span class="w"><span class="cap-script">B</span>ox</span>',
+          subtitle: 'Raw Anodized Run · 500 Units',
+          price: '€640',
+          ringText: 'DRONE BOX 02 · DUAL LADDER FILTER · CV/GATE · SPRING REVERB · 2026 · ',
+          filter: 'contrast(1.15) saturate(.7) brightness(.86) hue-rotate(-32deg)',
+          items: [
+            { label: 'Steel Swarm', metric: '3:44' },
+            { label: 'Fog Osc', metric: '2:18' },
+            { label: 'Granular Mist', metric: '2:56' },
+            { label: 'Zero Crossing', metric: '1:39' },
+            { label: 'BBD Echo', metric: '3:28' },
+            { label: 'Harmonic Fold', metric: '2:11' },
+            { label: 'CV Clock', metric: '24ppq' },
+            { label: 'Line In', metric: 'Stereo' },
+            { label: 'Flight Case', metric: 'Foam' }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pregap Redesign Concepts — All 8 Options</title>
+  <style>
+    :root {
+      --bg: #0d100e;
+      --surface: #141816;
+      --line: rgba(255,255,255,.12);
+      --text: #f6f7f6;
+      --muted: rgba(246,247,246,.58);
+      --accent: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      padding: 20px 32px;
+      background: rgba(13,16,14,.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toggle-btn {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .toggle-btn:hover, .toggle-btn.active {
+      background: #fff;
+      color: #0d100e;
+    }
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .intro p {
+      margin: 0;
+      max-width: 680px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -.03em;
+      color: rgba(255,255,255,.88);
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      header, main { padding: 18px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .25s ease, transform .25s ease;
+    }
+    .card:hover {
+      border-color: rgba(255,255,255,.32);
+    }
+    .media-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #080a09;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .media-wrap img,
+    .media-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-wrap video {
+      opacity: 0;
+      transition: opacity .28s ease;
+    }
+    .card.playing video,
+    .media-wrap:hover video {
+      opacity: 1;
+    }
+    .badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10,12,11,.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #fff;
+      pointer-events: none;
+    }
+    .mode-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10,12,11,.72);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      color: rgba(255,255,255,.88);
+      pointer-events: none;
+    }
+    .meta {
+      padding: 16px 18px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .meta h2 {
+      margin: 0 0 3px;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    .meta p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+      text-decoration: none;
+    }
+    .btn:hover { background: #fff; color: #0d100e; }
+
+    /* Modal scrubber */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6,8,7,.92);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      width: min(1200px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .modal-top h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .modal-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .modal-stage video, .modal-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .controls input[type=range] {
+      flex: 1;
+      accent-color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>pregap redesign concepts &mdash; 08 directions</h1>
+    <div class="header-meta">
+      <span>Nano Banana 2.1 + Omni 1.2 Flash (720p &middot; 5s)</span>
+      <button id="toggleAll" class="toggle-btn" type="button">Play all zooms</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>First-frame website hero mockups paired with 5-second scroll-zoom reveals modeled on <strong>pregap-cd-shop</strong>.</p>
+      <div class="hint">Hover any card to play zoom-in &bull; Click to scrub frame-by-frame</div>
+    </div>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <h3 id="mTitle"></h3>
+          <div id="mSub" style="font-size:13px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button id="mClose" class="btn" type="button">Close (Esc)</button>
+      </div>
+      <div class="modal-stage">
+        <img id="mImg" alt="" />
+        <video id="mVid" muted playsinline preload="auto"></video>
+      </div>
+      <div class="controls">
+        <button id="mPlay" class="btn" type="button">Play zoom</button>
+        <input id="mScrub" type="range" min="0" max="1000" value="0" />
+        <span id="mTime">0.00s / 5.00s</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: '01-velor',    num: '01', name: 'VELOR',    sub: 'Iridescent Moto Helmet Studio — misty alpine asphalt & rainbow chrome visor' },
+      { id: '02-kalt',     num: '02', name: 'KALT',     sub: 'Brutalist Technical Boots Lab — wet volcanic basalt & Vibram lug sole' },
+      { id: '03-monolith', num: '03', name: 'MONOLITH', sub: 'Pocket Synth Hardware — raw aluminum keys in foggy Nordic pines' },
+      { id: '04-halden',   num: '04', name: 'HALDEN',   sub: 'Independent Watch Atelier — grade-5 titanium over steel-blue lake' },
+      { id: '05-silt',     num: '05', name: 'SILT',     sub: 'Niche Fragrance Lab — heavy glass flacon & stone cap in cedar greenhouse' },
+      { id: '06-obscura',  num: '06', name: 'OBSCURA',  sub: 'Analog 35mm Rangefinder — coated glass optics on coastal cliffside' },
+      { id: '07-prisma',   num: '07', name: 'PRISMA',   sub: 'Titanium Eyewear Studio — mirrored frames & caustics in raw concrete' },
+      { id: '08-kiri',     num: '08', name: 'KIRI',     sub: 'Japanese Forged Blade Studio — Damascus steel in Kyoto cedar mist' },
+    ];
+
+    const grid = document.getElementById('grid');
+    const cards = [];
+    let playingAll = false;
+
+    ITEMS.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="media-wrap">
+          <span class="badge">${item.num} &middot; ${item.name}</span>
+          <img src="frames/${item.id}.jpg" alt="${item.name} website first frame" loading="lazy" />
+          <video src="videos/${item.id}-zoom.mp4" muted loop playsinline preload="metadata"></video>
+          <span class="mode-pill">Hover to zoom</span>
+        </div>
+        <div class="meta">
+          <div>
+            <h2>${item.name}</h2>
+            <p>${item.sub}</p>
+          </div>
+          <div class="actions">
+            <button class="btn open-btn" type="button">Scrub</button>
+          </div>
+        </div>
+      `;
+      const wrap = card.querySelector('.media-wrap');
+      const vid = card.querySelector('video');
+      const pill = card.querySelector('.mode-pill');
+
+      wrap.addEventListener('mouseenter', () => {
+        if (!playingAll) {
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+          pill.textContent = 'Zoom playing';
+        }
+      });
+      wrap.addEventListener('mouseleave', () => {
+        if (!playingAll) {
+          vid.pause();
+          pill.textContent = 'Hover to zoom';
+        }
+      });
+      wrap.addEventListener('click', () => openModal(item));
+      card.querySelector('.open-btn').addEventListener('click', () => openModal(item));
+
+      grid.appendChild(card);
+      cards.push({ card, vid, pill });
+    });
+
+    const toggleAll = document.getElementById('toggleAll');
+    toggleAll.addEventListener('click', () => {
+      playingAll = !playingAll;
+      toggleAll.classList.toggle('active', playingAll);
+      toggleAll.textContent = playingAll ? 'Show first frames' : 'Play all zooms';
+      cards.forEach(({ card, vid, pill }) => {
+        card.classList.toggle('playing', playingAll);
+        if (playingAll) {
+          vid.play().catch(() => {});
+          pill.textContent = 'Zoom playing';
+        } else {
+          vid.pause();
+          vid.currentTime = 0;
+          pill.textContent = 'Hover to zoom';
+        }
+      });
+    });
+
+    // Modal frame-by-frame scrubber
+    const modal = document.getElementById('modal');
+    const mTitle = document.getElementById('mTitle');
+    const mSub = document.getElementById('mSub');
+    const mImg = document.getElementById('mImg');
+    const mVid = document.getElementById('mVid');
+    const mScrub = document.getElementById('mScrub');
+    const mTime = document.getElementById('mTime');
+    const mPlay = document.getElementById('mPlay');
+
+    function updateTimeLabel() {
+      const d = isFinite(mVid.duration) ? mVid.duration : 5;
+      mTime.textContent = `${mVid.currentTime.toFixed(2)}s / ${d.toFixed(2)}s`;
+      mScrub.value = d > 0 ? Math.round((mVid.currentTime / d) * 1000) : 0;
+    }
+
+    function openModal(item) {
+      mTitle.textContent = `${item.num} — ${item.name}`;
+      mSub.textContent = item.sub;
+      mImg.src = `frames/${item.id}.jpg`;
+      mVid.src = `videos/${item.id}-zoom.mp4`;
+      mVid.load();
+      mScrub.value = 0;
+      mTime.textContent = '0.00s / 5.00s';
+      mPlay.textContent = 'Play zoom';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      mVid.pause();
+      modal.classList.remove('open');
+    }
+
+    mVid.addEventListener('timeupdate', updateTimeLabel);
+    mVid.addEventListener('loadedmetadata', updateTimeLabel);
+    mVid.addEventListener('ended', () => { mPlay.textContent = 'Replay zoom'; });
+
+    mPlay.addEventListener('click', () => {
+      if (mVid.paused) {
+        if (mVid.ended || mVid.currentTime >= (mVid.duration || 5) - 0.05) mVid.currentTime = 0;
+        mVid.play().catch(() => {});
+        mPlay.textContent = 'Pause';
+      } else {
+        mVid.pause();
+        mPlay.textContent = 'Play zoom';
+      }
+    });
+
+    mScrub.addEventListener('input', () => {
+      mVid.pause();
+      mPlay.textContent = 'Play zoom';
+      const d = isFinite(mVid.duration) ? mVid.duration : 5;
+      mVid.currentTime = (Number(mScrub.value) / 1000) * d;
+      mTime.textContent = `${mVid.currentTime.toFixed(2)}s / ${d.toFixed(2)}s`;
+    });
+
+    modal.addEventListener('wheel', e => {
+      if (!modal.classList.contains('open')) return;
+      e.preventDefault();
+      mVid.pause();
+      mPlay.textContent = 'Play zoom';
+      const d = isFinite(mVid.duration) ? mVid.duration : 5;
+      mVid.currentTime = Math.max(0, Math.min(d, mVid.currentTime + (e.deltaY > 0 ? 0.12 : -0.12)));
+      updateTimeLabel();
+    }, { passive: false });
+
+    document.getElementById('mClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
